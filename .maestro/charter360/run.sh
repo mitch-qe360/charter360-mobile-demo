@@ -10,6 +10,10 @@ touch c360-report/.start
 maestro test "$FLOWS" -e APP_ID="$APP_ID" --format junit --output c360-report/junit.xml \
   --debug-output c360-report/debug
 echo "maestro exit code: $?"
+# What the screen showed when the tests ended (helps when a flow can't find the app at all).
+if [ "$1" = "android" ]; then adb exec-out screencap -p > c360-report/media/end-of-run.png 2>/dev/null
+else xcrun simctl io booted screenshot c360-report/media/end-of-run.png >/dev/null 2>&1; fi
+maestro --version 2>/dev/null | head -1
 # Screenshots and videos: Maestro saves them in the working folder, the flows folder or ~/.maestro/tests,
 # depending on its version. Collect every new one.
 find . "$HOME/.maestro/tests" \( -name '*.png' -o -name '*.mp4' \) -newer c360-report/.start \

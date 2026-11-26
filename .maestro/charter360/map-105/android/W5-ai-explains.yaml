@@ -1,0 +1,17 @@
+appId: pro.aiqe.uctp.taxpayer
+name: "W5 Explain my bill shows short sentences about what Juan owes"
+---
+- launchApp: {clearState: true}
+- tapOn: {id: input-pin}
+- inputText: "94005452371892"
+- tapOn: {id: input-mobile}
+- inputText: "09170780803"
+- hideKeyboard
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
+- scrollUntilVisible: {element: {id: btn-explain}}
+- tapOn: {id: btn-explain}
+- extendedWaitUntil: {notVisible: {id: ai-busy}, timeout: 60000}
+- scrollUntilVisible: {element: {id: ai-explanation}, timeout: 20000}
+- assertVisible: {id: ai-explanation, text: ".*14,016.00.*"}
+- takeScreenshot: W5

@@ -1,0 +1,14 @@
+appId: pro.aiqe.uctp.taxpayer
+name: "W4 Wrong mobile shows one message that doesn't say which detail"
+---
+- launchApp: {clearState: true}
+- tapOn: {id: input-pin}
+- inputText: "94005452371892"
+- tapOn: {id: input-mobile}
+- inputText: "09170780804"
+- hideKeyboard
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: error-message}, timeout: 30000}
+- assertNotVisible: {id: screen-account}
+- assertNotVisible: ".*(wrong mobile|wrong PIN|mobile is wrong|PIN is wrong).*"
+- takeScreenshot: W4
