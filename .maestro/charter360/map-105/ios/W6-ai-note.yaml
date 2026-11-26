@@ -1,0 +1,17 @@
+appId: pro.aiqe.uctp.taxpayer
+name: "W6 A note says the text was written by AI"
+---
+- launchApp: {clearState: true}
+- tapOn: {id: input-pin}
+- inputText: "93708904102316"
+- tapOn: {id: input-mobile}
+- inputText: "09175809264"
+- hideKeyboard
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
+- scrollUntilVisible: {element: {id: btn-explain}}
+- tapOn: {id: btn-explain}
+- extendedWaitUntil: {notVisible: {id: ai-busy}, timeout: 60000}
+- scrollUntilVisible: {element: {id: ai-note}, timeout: 20000}
+- assertVisible: {id: ai-note, text: ".*(AI|unavailable).*"}
+- takeScreenshot: W6

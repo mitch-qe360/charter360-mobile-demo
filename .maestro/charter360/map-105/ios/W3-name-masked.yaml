@@ -1,0 +1,14 @@
+appId: pro.aiqe.uctp.taxpayer
+name: "W3 Name is partly hidden before Prove it's me"
+---
+- launchApp: {clearState: true}
+- tapOn: {id: input-pin}
+- inputText: "93708904102316"
+- tapOn: {id: input-mobile}
+- inputText: "09175809264"
+- hideKeyboard
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
+- assertVisible: {id: owner-name, text: "J\\*+ D\\*+ C\\*+"}
+- assertNotVisible: "Juan Dela Cruz"
+- takeScreenshot: W3

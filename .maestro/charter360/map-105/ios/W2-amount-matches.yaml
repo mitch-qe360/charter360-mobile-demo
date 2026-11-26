@@ -1,0 +1,13 @@
+appId: pro.aiqe.uctp.taxpayer
+name: "W2 Total due today matches EASY-0"
+---
+- launchApp: {clearState: true}
+- tapOn: {id: input-pin}
+- inputText: "93708904102316"
+- tapOn: {id: input-mobile}
+- inputText: "09175809264"
+- hideKeyboard
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
+- assertVisible: {id: amount-due, text: ".*14,016.00.*"}
+- takeScreenshot: W2
