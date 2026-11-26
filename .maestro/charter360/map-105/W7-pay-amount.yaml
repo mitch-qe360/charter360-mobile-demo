@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: "W7 Pay button shows the same amount as Total due today"
+---
+- launchApp: {clearState: true}
+- tapOn: {id: input-pin}
+- inputText: "96161054252447"
+- tapOn: {id: input-mobile}
+- inputText: "09174465947"
+- hideKeyboard
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
+- scrollUntilVisible: {element: {id: btn-pay}}
+- assertVisible: {id: btn-pay, text: ".*14,016.00.*"}
+- takeScreenshot: W7

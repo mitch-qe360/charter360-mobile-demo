@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+name: "W8 Declined test card shows a message and nothing is paid"
+---
+- launchApp: {clearState: true}
+- tapOn: {id: input-pin}
+- inputText: "96161054252447"
+- tapOn: {id: input-mobile}
+- inputText: "09174465947"
+- hideKeyboard
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
+- scrollUntilVisible: {element: {id: btn-pay}}
+- tapOn: {id: btn-pay}
+- tapOn: {id: method-card}
+- tapOn: {id: input-card-number}
+- inputText: "4000000000000002"
+- tapOn: {id: input-card-expiry}
+- inputText: "1229"
+- tapOn: {id: input-card-cvv}
+- inputText: "123"
+- hideKeyboard
+- scrollUntilVisible: {element: {id: btn-method-continue}}
+- tapOn: {id: btn-method-continue}
+- extendedWaitUntil: {visible: ".*[Dd]eclined.*", timeout: 30000}
+- assertNotVisible: {id: payment-confirmed}
+- takeScreenshot: W8
