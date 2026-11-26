@@ -3,10 +3,10 @@ name: "W9 E-wallet payment ends with Payment confirmed and an O.R. number"
 ---
 - launchApp: {clearState: true}
 - tapOn: {id: input-pin}
-- inputText: "93708904102316"
+- inputText: "94583890655404"
 - tapOn: {id: input-mobile}
-- inputText: "09175809264"
-- hideKeyboard
+- inputText: "09178198366"
+- tapOn: "Registered mobile"
 - tapOn: {id: btn-find}
 - extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
 - scrollUntilVisible: {element: {id: btn-pay}}
@@ -14,7 +14,7 @@ name: "W9 E-wallet payment ends with Payment confirmed and an O.R. number"
 - tapOn: {id: method-ewallet}
 - tapOn: {id: input-wallet-mobile}
 - inputText: "09171234567"
-- hideKeyboard
+- tapOn: "E-wallet mobile number"
 - scrollUntilVisible: {element: {id: btn-method-continue}}
 - tapOn: {id: btn-method-continue}
 - extendedWaitUntil: {visible: {id: btn-confirm-payment}, timeout: 30000}
