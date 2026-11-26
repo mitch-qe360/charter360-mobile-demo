@@ -3,14 +3,15 @@ name: "W6 A note says the text was written by AI"
 ---
 - launchApp: {clearState: true}
 - tapOn: {id: input-pin}
-- inputText: "96161054252447"
+- inputText: "99028370327009"
 - tapOn: {id: input-mobile}
-- inputText: "09174465947"
+- inputText: "09179647810"
 - hideKeyboard
 - tapOn: {id: btn-find}
 - extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
 - scrollUntilVisible: {element: {id: btn-explain}}
 - tapOn: {id: btn-explain}
-- extendedWaitUntil: {visible: {id: ai-note}, timeout: 60000}
+- extendedWaitUntil: {notVisible: {id: ai-busy}, timeout: 60000}
+- scrollUntilVisible: {element: {id: ai-note}, timeout: 20000}
 - assertVisible: {id: ai-note, text: ".*(AI|unavailable).*"}
 - takeScreenshot: W6

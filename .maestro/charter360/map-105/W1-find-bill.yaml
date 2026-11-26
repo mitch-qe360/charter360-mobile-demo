@@ -3,9 +3,9 @@ name: "W1 Find my bill with the right PIN and mobile"
 ---
 - launchApp: {clearState: true}
 - tapOn: {id: input-pin}
-- inputText: "96161054252447"
+- inputText: "99028370327009"
 - tapOn: {id: input-mobile}
-- inputText: "09174465947"
+- inputText: "09179647810"
 - hideKeyboard
 - tapOn: {id: btn-find}
 - extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
