@@ -7,8 +7,9 @@ if [ "$1" = "android" ]; then
   adb install -r app.apk || { echo "adb install failed"; exit 1; }
 fi
 touch c360-report/.start
+# --test-output-dir: Maestro 2.x saves each takeScreenshot there (takeScreenshot/W1.png), not in the working folder.
 maestro test "$FLOWS" -e APP_ID="$APP_ID" --format junit --output c360-report/junit.xml \
-  --debug-output c360-report/debug
+  --test-output-dir c360-report/output --debug-output c360-report/debug
 echo "maestro exit code: $?"
 # What the screen showed when the tests ended (helps when a flow can't find the app at all).
 if [ "$1" = "android" ]; then adb exec-out screencap -p > c360-report/media/end-of-run.png 2>/dev/null

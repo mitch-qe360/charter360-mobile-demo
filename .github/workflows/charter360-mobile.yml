@@ -33,7 +33,7 @@ jobs:
         with: {distribution: temurin, java-version: "17"}
       - name: Install Maestro
         run: |
-          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          curl -fsSL "https://get.maestro.mobile.dev" | MAESTRO_VERSION=2.12.1 bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Download the app
         env:
@@ -69,7 +69,7 @@ jobs:
         with: {distribution: temurin, java-version: "17"}
       - name: Install Maestro
         run: |
-          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          curl -fsSL "https://get.maestro.mobile.dev" | MAESTRO_VERSION=2.12.1 bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Download and unpack the simulator build
         env:

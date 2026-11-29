@@ -2,11 +2,13 @@ appId: pro.aiqe.uctp.taxpayer
 name: "W6 A note says the text was written by AI"
 ---
 - launchApp: {clearState: true}
+- extendedWaitUntil: {visible: {id: input-pin}, timeout: 30000}
 - tapOn: {id: input-pin}
-- inputText: "98389749089836"
+- inputText: "92346962824049"
 - tapOn: {id: input-mobile}
-- inputText: "09176808948"
+- inputText: "09171504604"
 - tapOn: "Registered mobile"
+- runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
 - tapOn: {id: btn-find}
 - extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
 - scrollUntilVisible: {element: {id: btn-explain}}
