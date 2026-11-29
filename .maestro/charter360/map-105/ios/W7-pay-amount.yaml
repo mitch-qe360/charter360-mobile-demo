@@ -2,11 +2,13 @@ appId: pro.aiqe.uctp.taxpayer
 name: "W7 Pay button shows the same amount as Total due today"
 ---
 - launchApp: {clearState: true}
+- extendedWaitUntil: {visible: {id: input-pin}, timeout: 30000}
 - tapOn: {id: input-pin}
-- inputText: "94583890655404"
+- inputText: "95353539184307"
 - tapOn: {id: input-mobile}
-- inputText: "09178198366"
+- inputText: "09173143823"
 - tapOn: "Registered mobile"
+- runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
 - tapOn: {id: btn-find}
 - extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
 - scrollUntilVisible: {element: {id: btn-pay}}

@@ -2,11 +2,13 @@ appId: pro.aiqe.uctp.taxpayer
 name: "W4 Wrong mobile shows one message that doesn't say which detail"
 ---
 - launchApp: {clearState: true}
+- extendedWaitUntil: {visible: {id: input-pin}, timeout: 30000}
 - tapOn: {id: input-pin}
-- inputText: "94583890655404"
+- inputText: "95353539184307"
 - tapOn: {id: input-mobile}
-- inputText: "09178198367"
+- inputText: "09173143824"
 - tapOn: "Registered mobile"
+- runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
 - tapOn: {id: btn-find}
 - extendedWaitUntil: {visible: {id: error-message}, timeout: 30000}
 - assertNotVisible: {id: screen-account}
