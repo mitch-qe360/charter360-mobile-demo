@@ -4,9 +4,9 @@ name: "W3 Name is partly hidden before Prove it's me"
 - launchApp: {clearState: true}
 - extendedWaitUntil: {visible: {id: input-pin}, timeout: 30000}
 - tapOn: {id: input-pin}
-- inputText: "95353539184307"
+- inputText: "93171743204144"
 - tapOn: {id: input-mobile}
-- inputText: "09173143823"
+- inputText: "09174044771"
 - tapOn: "Registered mobile"
 - runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
 - tapOn: {id: btn-find}

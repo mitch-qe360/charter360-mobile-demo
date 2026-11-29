@@ -4,9 +4,9 @@ name: "W4 Wrong mobile shows one message that doesn't say which detail"
 - launchApp: {clearState: true}
 - extendedWaitUntil: {visible: {id: input-pin}, timeout: 30000}
 - tapOn: {id: input-pin}
-- inputText: "95353539184307"
+- inputText: "93171743204144"
 - tapOn: {id: input-mobile}
-- inputText: "09173143824"
+- inputText: "09174044772"
 - tapOn: "Registered mobile"
 - runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
 - tapOn: {id: btn-find}

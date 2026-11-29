@@ -63,6 +63,7 @@ jobs:
     env:
       FLOWS: ${{ inputs.flows }}
       APP_ID: ${{ inputs.app_id }}
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: "240000"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
