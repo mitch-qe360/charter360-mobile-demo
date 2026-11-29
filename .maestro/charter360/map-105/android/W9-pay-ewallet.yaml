@@ -4,9 +4,9 @@ name: "W9 E-wallet payment ends with Payment confirmed and an O.R. number"
 - launchApp: {clearState: true}
 - extendedWaitUntil: {visible: {id: input-pin}, timeout: 30000}
 - tapOn: {id: input-pin}
-- inputText: "92346962824049"
+- inputText: "93171743204144"
 - tapOn: {id: input-mobile}
-- inputText: "09171504604"
+- inputText: "09174044771"
 - tapOn: "Registered mobile"
 - runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
 - tapOn: {id: btn-find}
