@@ -1,0 +1,15 @@
+# Written by Charter360: run the flows in the charter's test-id order.
+flows:
+  - "*"
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - "W1 Find my bill with the right PIN and mobile"
+    - "W2 Total due today matches EASY-0"
+    - "W3 Name is partly hidden before Prove it's me"
+    - "W4 Wrong mobile shows one message that doesn't say which detail"
+    - "W5 Explain my bill shows short sentences about what Juan owes"
+    - "W6 A note says the text was written by AI"
+    - "W7 Pay button shows the same amount as Total due today"
+    - "W8 Declined test card shows a message and nothing is paid"
+    - "W9 E-wallet payment ends with Payment confirmed and an O.R. number"

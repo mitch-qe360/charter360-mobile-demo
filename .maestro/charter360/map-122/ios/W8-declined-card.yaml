@@ -1,0 +1,32 @@
+appId: pro.aiqe.uctp.taxpayer
+name: "W8 Declined test card shows a message and nothing is paid"
+---
+- launchApp: {clearState: true}
+- extendedWaitUntil: {visible: {id: input-pin}, timeout: 30000}
+- tapOn: {id: input-pin}
+- inputText: "93047716156477"
+- tapOn: {id: input-mobile}
+- inputText: "09179415471"
+- tapOn: "Registered mobile"
+- runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
+- scrollUntilVisible: {element: {id: btn-pay}}
+- tapOn: {id: btn-pay}
+- tapOn: {id: method-card}
+- tapOn: {id: input-card-number}
+- inputText: "4000000000000002"
+- tapOn: {id: input-card-expiry}
+- inputText: "1229"
+- tapOn: {id: input-card-cvv}
+- inputText: "123"
+- tapOn: "CVV"
+- runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
+- scrollUntilVisible: {element: {id: btn-method-continue}}
+- tapOn: {id: btn-method-continue}
+- extendedWaitUntil: {visible: {id: btn-confirm-payment}, timeout: 30000}
+- tapOn: {id: btn-confirm-payment}
+- extendedWaitUntil: {notVisible: {id: busy}, timeout: 30000}
+- scrollUntilVisible: {element: {text: ".*[Dd]eclined.*"}, direction: UP, timeout: 20000}
+- assertNotVisible: {id: payment-confirmed}
+- takeScreenshot: W8
