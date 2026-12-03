@@ -1,0 +1,27 @@
+appId: pro.aiqe.uctp.taxpayer
+name: "W9 E-wallet payment ends with Payment confirmed and an O.R. number"
+---
+- launchApp: {clearState: true}
+- extendedWaitUntil: {visible: {id: input-pin}, timeout: 30000}
+- tapOn: {id: input-pin}
+- inputText: "93047716156477"
+- tapOn: {id: input-mobile}
+- inputText: "09179415471"
+- tapOn: "Registered mobile"
+- runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
+- tapOn: {id: btn-find}
+- extendedWaitUntil: {visible: {id: screen-account}, timeout: 30000}
+- scrollUntilVisible: {element: {id: btn-pay}}
+- tapOn: {id: btn-pay}
+- tapOn: {id: method-ewallet}
+- tapOn: {id: input-wallet-mobile}
+- inputText: "09171234567"
+- tapOn: "E-wallet mobile number"
+- runFlow: {when: {platform: Android}, commands: [hideKeyboard]}
+- scrollUntilVisible: {element: {id: btn-method-continue}}
+- tapOn: {id: btn-method-continue}
+- extendedWaitUntil: {visible: {id: btn-confirm-payment}, timeout: 30000}
+- tapOn: {id: btn-confirm-payment}
+- extendedWaitUntil: {visible: {id: payment-confirmed}, timeout: 30000}
+- assertVisible: {id: receipt-or}
+- takeScreenshot: W9
