@@ -1,0 +1,45 @@
+# Charter360 performance tests: started from the charter's Performance page in Charter360. Written by Charter360.
+# Light profiles only (smoke, baseline), on this repo's own GitHub Actions.
+name: Charter360 performance tests
+run-name: "Charter360 ${{ inputs.c360_run }}"
+on:
+  workflow_dispatch:
+    inputs:
+      c360_run: {description: "Charter360 run id", required: true, type: string}
+      folder: {description: "Folder with locustfile.py", required: true, type: string}
+      host: {description: "Site under test (https)", required: true, type: string}
+      stages: {description: "users:time pairs, e.g. 1:2m 10:8m", required: true, type: string}
+permissions:
+  contents: read
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FOLDER: ${{ inputs.folder }}
+      HOST: ${{ inputs.host }}
+      STAGES: ${{ inputs.stages }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install Locust
+        run: pip install --quiet "locust>=2.32,<3"
+      - name: Run the charter's Locust script
+        run: |
+          mkdir -p c360-perf
+          echo "stage,users,started" > c360-perf/stages.csv
+          n=0
+          for s in $STAGES; do
+            n=$((n+1)); users="${s%%:*}"; t="${s#*:}"
+            case "$users$t" in *[!0-9ms]*) echo "bad stage $s"; exit 2;; esac
+            echo "$n,$users,$(date +%s)" >> c360-perf/stages.csv
+            locust -f "$FOLDER/locustfile.py,.charter360/perf/c360_hooks.py" --headless --host "$HOST" \
+              -u "$users" -r 1 -t "$t" --only-summary --csv "c360-perf/stage$n" --html "c360-perf/stage$n.html" \
+              --exit-code-on-error 0 2>&1 | tail -40
+          done
+          ls -l c360-perf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: charter360-perf, path: c360-perf/, if-no-files-found: warn, retention-days: 14}
